@@ -6,20 +6,9 @@ import * as THREE from 'three';
 import { TreeMode } from '../types';
 
 /**
- * ==================================================================================
- *  INSTRUCTIONS FOR LOCAL PHOTOS
- * ==================================================================================
- * 1. Create a folder named "photos" inside your "public" directory.
- *    (e.g., public/photos/)
- * 
- * 2. Place your JPG images in there.
- * 
- * 3. Rename them sequentially:
- *    1.jpg, 2.jpg, 3.jpg ... up to 13.jpg
- * 
- *    If a file is missing (e.g., you only have 5 photos), the frame will 
- *    display a placeholder instead of crashing the app.
- * ==================================================================================
+ * Photo URLs are supplied by App.tsx from public/photos/manifest.json.
+ * Keep the manifest limited to image files that exist in public/photos/.
+ * The app supports up to 22 personal photos.
  */
 
 const PHOTO_COUNT = 22; // How many polaroid frames to generate
