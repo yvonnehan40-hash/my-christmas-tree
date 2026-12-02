@@ -49,52 +49,32 @@ export default function App() {
   const [mode, setMode] = useState<TreeMode>(TreeMode.FORMED);
   const [handPosition, setHandPosition] = useState<{ x: number; y: number; detected: boolean }>({ x: 0.5, y: 0.5, detected: false });
   const [uploadedPhotos, setUploadedPhotos] = useState<string[]>([]);
-  const [isLoadingShare, setIsLoadingShare] = useState(false);
-  const [isSharedView, setIsSharedView] = useState(false);
   const [twoHandsDetected, setTwoHandsDetected] = useState(false);
   const [closestPhoto, setClosestPhoto] = useState<string | null>(null);
 
-  // Check for share parameter in URL on mount
+  // Load the fixed photos listed in public/photos/manifest.json.
+  // This keeps the deployed tree self-contained and avoids a cloud upload backend.
   useEffect(() => {
-    const loadSharedPhotos = async () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const shareId = urlParams.get('share');
-
-      if (!shareId) return;
-
-      setIsSharedView(true);
-      setIsLoadingShare(true);
-
+    const loadLocalPhotos = async () => {
       try {
-        // Try API first (works in vercel dev and production)
-        try {
-          const response = await fetch(`/api/share?id=${shareId}`);
-          const data = await response.json();
+        const response = await fetch('/photos/manifest.json');
+        if (!response.ok) return;
 
-          if (response.ok && data.success) {
-            setUploadedPhotos(data.images);
-            return;
-          }
-        } catch (apiError) {
-          console.log('API not available, trying localStorage fallback');
-        }
+        const manifest = await response.json();
+        if (!Array.isArray(manifest.photos)) return;
 
-        // Fallback to localStorage if API fails (pure vite dev mode)
-        const shareDataStr = localStorage.getItem(`share_${shareId}`);
-        if (shareDataStr) {
-          const shareData = JSON.parse(shareDataStr);
-          setUploadedPhotos(shareData.images);
-        } else {
-          console.error('Share not found');
-        }
+        const photoPaths = manifest.photos
+          .filter((photo: unknown): photo is string => typeof photo === 'string' && photo.trim().length > 0)
+          .slice(0, 22)
+          .map((photo: string) => photo.startsWith('/') ? photo : `/photos/${photo}`);
+
+        setUploadedPhotos(photoPaths);
       } catch (error) {
-        console.error('Error loading shared photos:', error);
-      } finally {
-        setIsLoadingShare(false);
+        console.warn('Could not load the local photo manifest:', error);
       }
     };
 
-    loadSharedPhotos();
+    loadLocalPhotos();
   }, []);
 
   const toggleMode = () => {
@@ -145,17 +125,9 @@ export default function App() {
         onPhotosUpload={handlePhotosUpload} 
         hasPhotos={uploadedPhotos.length > 0}
         uploadedPhotos={uploadedPhotos}
-        isSharedView={isSharedView}
+        isSharedView={false}
+        staticMode={true}
       />
-      
-      {/* Loading indicator for shared photos */}
-      {isLoadingShare && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/80">
-          <div className="text-[#D4AF37] font-serif text-xl">
-            加载分享的照片中...
-          </div>
-        </div>
-      )}
       
       {/* Gesture Control Module */}
       <GestureController currentMode={mode} onModeChange={setMode} onHandPosition={handleHandPosition} onTwoHandsDetected={handleTwoHandsDetected} />
