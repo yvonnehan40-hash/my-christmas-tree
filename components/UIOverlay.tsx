@@ -227,8 +227,8 @@ export const UIOverlay: React.FC<UIOverlayProps> = ({ mode, onToggle, onPhotosUp
         </h1>
       </header>
 
-      {!staticMode && (
       {/* Right Bottom Action Area */}
+      {!staticMode && (
       <div className="absolute bottom-8 right-8 flex flex-col items-end gap-4 pointer-events-auto">
         
         {/* Hidden file input */}
