@@ -8,9 +8,10 @@ interface UIOverlayProps {
   hasPhotos: boolean;
   uploadedPhotos: string[];
   isSharedView: boolean;
+  staticMode?: boolean;
 }
 
-export const UIOverlay: React.FC<UIOverlayProps> = ({ mode, onToggle, onPhotosUpload, hasPhotos, uploadedPhotos, isSharedView }) => {
+export const UIOverlay: React.FC<UIOverlayProps> = ({ mode, onToggle, onPhotosUpload, hasPhotos, uploadedPhotos, isSharedView, staticMode = false }) => {
   const isFormed = mode === TreeMode.FORMED;
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isSharing, setIsSharing] = useState(false);
@@ -226,6 +227,7 @@ export const UIOverlay: React.FC<UIOverlayProps> = ({ mode, onToggle, onPhotosUp
         </h1>
       </header>
 
+      {!staticMode && (
       {/* Right Bottom Action Area */}
       <div className="absolute bottom-8 right-8 flex flex-col items-end gap-4 pointer-events-auto">
         
@@ -312,6 +314,8 @@ export const UIOverlay: React.FC<UIOverlayProps> = ({ mode, onToggle, onPhotosUp
           </>
         )}
       </div>
+
+      )}
 
       {/* Decorative Corners */}
       <div className="absolute top-8 left-8 w-16 h-16 border-t-2 border-l-2 border-[#D4AF37] opacity-50"></div>
