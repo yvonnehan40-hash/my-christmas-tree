@@ -17,70 +17,40 @@ TargetPosition：构成树木圆锥形状的目标坐标。 在 useFrame 中根�
 
 ## 🛠️ Installation
 
-1. **Clone the repository:**
-   ```bash
-   git clone <repository-url>
-   cd grand-luxury-interactive-christmas-tree
-   ```
-
-2. **Install dependencies:**
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-3. **Run the development server:**
+2. Start the local development server:
    ```bash
    npm run dev
    ```
-   
-   > 📝 Note: Local dev mode uses localStorage for sharing (works in same browser only)
-   > For full cloud sharing, see step 4
 
-4. **Configure Cloudflare (Optional - for cloud sharing):**
-   - Follow the detailed guide in `cloudflare-setup.md`
-   - Copy `env.example` to `.env.local` and fill in your Cloudflare credentials
-   - Use `npm run dev:vercel` to test with full Vercel environment
+3. Open `http://localhost:3010` in your browser.
 
-5. **Open your browser:**
-   - Navigate to `http://localhost:3010`
-   - Allow camera access for gesture control
-   - Click "上传照片" to upload your photos
+## 🖼️ Add Your Personal Photos
 
+This branch uses fixed photos included with the website. No cloud upload service or server-side photo API is required.
+
+1. Upload your JPG, PNG, or WebP photos into `public/photos/`.
+2. Open `public/photos/manifest.json` and list the filenames, for example:
+   ```json
+   {
+     "photos": ["1.jpg", "2.jpg", "3.jpg"]
+   }
+   ```
+3. The filenames must match the files in `public/photos/`. Use up to 22 images.
+4. Commit the changes and redeploy. The photos will appear in the Polaroid frames on the tree.
 
 ## 🎯 Usage
 
-### Photo Upload & Sharing
-
-1. **Upload Photos:**
-   - Click "上传照片" button to select up to 22 images
-   - Photos will appear as polaroids on the Christmas tree
-
-2. **Generate Share Link:**
-   - After uploading photos, click "生成分享链接"
-   - Wait 2-3 seconds for the upload to complete
-   - Copy the generated link and share with friends
-
-3. **View Shared Photos:**
-   - Friends can open the share link in any browser
-   - Photos will automatically load on the Christmas tree
-   - No login or app installation required
-   - Links expire after 30 days
-
-### Gesture Controls
-
-1. **Position your hand** in front of the webcam (visible in top-right preview)
-2. **Move your hand** to control the camera angle:
-   - Left/Right: Horizontal rotation
-   - Up/Down: Vertical tilt
-3. **Open your hand** (spread all fingers): Unleash chaos mode
-4. **Close your fist**: Restore tree to formed mode
-
-### Mouse Controls
-
-When no hand is detected, you can:
-- **Click and drag** to rotate the view
-- **Scroll** to zoom in/out
-- **Right-click and drag** to pan (disabled by default)
+- Open the website using its HTTPS address.
+- Allow camera access when prompted to enable hand gesture recognition.
+- Move your hand left/right and up/down to rotate the view.
+- Open your hand to scatter the tree into chaos mode.
+- Close your fist to bring the tree back together.
+- If camera access is unavailable, use the mouse to drag and rotate the view and scroll to zoom.
 
 ## 🏗️ Tech Stack
 
@@ -93,11 +63,10 @@ When no hand is detected, you can:
 - MediaPipe for hand gesture detection
 - Tailwind CSS for styling
 
-### Backend (Photo Sharing)
-- Vercel Serverless Functions
-- Cloudflare R2 (S3-compatible object storage)
-- Cloudflare KV (key-value storage)
-- AWS SDK S3 Client for R2 integration
+### Photo Delivery (Static Display Branch)
+- Personal photos are served as static assets from `public/photos/`
+- `public/photos/manifest.json` lists the photos displayed on the tree
+- No server-side photo storage or share API is required for this fixed-photo version
 
 ### Features
 - Hand gesture control via webcam
